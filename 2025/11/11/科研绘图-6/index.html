@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>科研绘图_5 | 贝叶斯实验室</title><meta name="author" content="wbj"><meta name="copyright" content="wbj"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="让你的数据动起来：用Python创建动画在很多情况下，静态图表可以展示最终结果，但在阐明其背后的过程时往往力不从心。在这种情况下，动画可以发挥显著作用。通过展示一系列帧，每一帧都描绘出流程中的一个步骤，您可以更好地吸引观众的注意力，并更有效地解释复杂的概念和工作流程。 本文使用python和Matplotlib通过动画的形式将一些概念展示出来 Animations using Matplotlib">
+<meta property="og:type" content="article">
+<meta property="og:title" content="科研绘图_5">
+<meta property="og:url" content="https://serendipitycode.github.io/2025/11/11/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-6/index.html">
+<meta property="og:site_name" content="贝叶斯实验室">
+<meta property="og:description" content="让你的数据动起来：用Python创建动画在很多情况下，静态图表可以展示最终结果，但在阐明其背后的过程时往往力不从心。在这种情况下，动画可以发挥显著作用。通过展示一系列帧，每一帧都描绘出流程中的一个步骤，您可以更好地吸引观众的注意力，并更有效地解释复杂的概念和工作流程。 本文使用python和Matplotlib通过动画的形式将一些概念展示出来 Animations using Matplotlib">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://serendipitycode.github.io/img/blog/cover.png">
+<meta property="article:published_time" content="2025-11-11T04:00:00.000Z">
+<meta property="article:modified_time" content="2025-11-11T03:28:09.881Z">
+<meta property="article:author" content="wbj">
+<meta property="article:tag" content="技术">
+<meta property="article:tag" content="科研">
+<meta property="article:tag" content="绘图">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://serendipitycode.github.io/img/blog/cover.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "科研绘图_5",
+  "url": "https://serendipitycode.github.io/2025/11/11/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-6/",
+  "image": "https://serendipitycode.github.io/img/blog/cover.png",
+  "datePublished": "2025-11-11T04:00:00.000Z",
+  "dateModified": "2025-11-11T03:28:09.881Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "wbj",
+      "url": "https://serendipitycode.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/logo.png"><link rel="canonical" href="https://serendipitycode.github.io/2025/11/11/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-6/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.1"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.12.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '科研绘图_5',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.0.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">10</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">5</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/blog/cover.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/logo.png" alt="Logo"><span class="site-name">贝叶斯实验室</span></a><a class="nav-page-title" href="/"><span class="site-name">科研绘图_5</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">科研绘图_5</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2025-11-11T04:00:00.000Z" title="发表于 2025-11-11 12:00:00">2025-11-11</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2025-11-11T03:28:09.881Z" title="更新于 2025-11-11 11:28:09">2025-11-11</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE/">科研绘图</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="让你的数据动起来：用Python创建动画"><a href="#让你的数据动起来：用Python创建动画" class="headerlink" title="让你的数据动起来：用Python创建动画"></a>让你的数据动起来：用Python创建动画</h1><p>在很多情况下，静态图表可以展示最终结果，但在阐明其背后的过程时往往力不从心。在这种情况下，动画可以发挥显著作用。通过展示一系列帧，每一帧都描绘出流程中的一个步骤，您可以更好地吸引观众的注意力，并更有效地解释复杂的概念和工作流程。</p>
+<p>本文使用python和Matplotlib通过动画的形式将一些概念展示出来</p>
+<h2 id="Animations-using-Matplotlib"><a href="#Animations-using-Matplotlib" class="headerlink" title="Animations using Matplotlib"></a>Animations using Matplotlib</h2><p>基于其绘图功能，Matplotlib 还提供了一个接口，可以使用 animation 模块生成动画。 动画是一系列帧，其中每一帧都对应于屏幕上的一个图形</p>
+<p>Matplotlib的动画制作过程可以总两个不同的角度来理解:</p>
+<ul>
+<li><p><code>FuncAnimation</code>:FuncAnimation是基于函数的方法来创建动画的。它使用用户提供的一个或多个函数来更新图形的状态，并按照一定的时间间隔连续地调用这些函数，从而实现动画效果。用户需要定义一个更新函数，该函数在每个时间步长上更新图形对象的属性，然后FuncAnimation会根据用户指定的帧数、时间间隔等参数来自动计算动画的帧序列。这种方法适用于需要根据时间变化来更新图形状态的动画效果。</p>
+</li>
+<li><p><code>ArtistAnimation</code>:ArtistAnimation是基于静态图像的方法来创建动画的。它要求用户提供一系列的静态图像，称为艺术家对象。这些图像可以是通过Matplotlib创建的任何类型的可视化对象，例如Figure、Axes、Line2D等。用户需要将这些静态图像存储在一个列表中，然后通过ArtistAnimation来显示这些图像的序列。ArtistAnimation会按照用户指定的时间间隔逐帧地显示这些图像，从而实现动画效果。这种方法适用于已经有一系列静态图像需要组合成动画的场景。</p>
+</li>
+</ul>
+<h3 id="Matplotlib-Animation-包中的-FuncAnimation-类"><a href="#Matplotlib-Animation-包中的-FuncAnimation-类" class="headerlink" title="Matplotlib Animation 包中的 FuncAnimation 类"></a>Matplotlib Animation 包中的 FuncAnimation 类</h3><p>FuncAnimation构造函数的参数含义如下：</p>
+<ul>
+<li><p><code>fig</code>：要绘制动画的Figure对象。</p>
+</li>
+<li><p><code>func</code>：用于更新每一帧的函数，该函数接受一个参数frame，表示当前待绘制的数据帧。</p>
+</li>
+<li><p><code>frames</code>：用于产生待绘制的数据，可以是整数、生成器函数或迭代器。</p>
+</li>
+<li><p><code>init_func</code>：在绘制动画之前调用的初始化函数。</p>
+</li>
+<li><p><code>fargs</code>：传递给func函数的附加参数（可选）。</p>
+</li>
+<li><p><code>save_count</code>：指定动画中缓存的帧数量（可选），默认为100。注意该参数用于确定最后生成动图和视频所用图像的数量。</p>
+</li>
+<li><p><code>interval</code>：每一帧之间的时间间隔，以毫秒为单位，默认为200。</p>
+</li>
+<li><p><code>repeat</code>：控制动画是否重复播放，默认为True。</p>
+</li>
+<li><p><code>repeat_delay</code>：重复动画之间的延迟时间（以毫秒为单位），默认为0。</p>
+</li>
+<li><p><code>blit</code>：指定是否使用blitting技术来进行绘制优化，默认为False。</p>
+</li>
+<li><p><code>cache_frame_data</code>：指定是否缓存帧数据，默认为True。</p>
+</li>
+<li><p><code>FuncAnimation</code>： 类的通用步骤</p>
+</li>
+<li><p>导入需要的库</p>
+</li>
+</ul>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</span><br><span class="line"><span class="keyword">from</span> matplotlib.animation <span class="keyword">import</span> FuncAnimation</span><br></pre></td></tr></table></figure>
+
+<p>matplotlib.animation 中的 FuncAnimation 类允许您通过重复调用更新函数来创建动画。</p>
+<ul>
+<li>定义绘制的数据(以正弦函数为例)</li>
+</ul>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">x = np.linspace(<span class="number">0</span>, <span class="number">2</span> * np.pi, <span class="number">1000</span>)</span><br><span class="line">y = np.sin(x)</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>创建初始图</li>
+</ul>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">fig, ax = plt.subplots()</span><br><span class="line">line, = ax.plot(x, y)</span><br><span class="line">ax.set_ylim(-<span class="number">1.5</span>, <span class="number">1.5</span>)</span><br></pre></td></tr></table></figure>
+
+<p>这里其实可以看到一个很有意思的东西就是<strong>line后面加了逗号</strong>。这是为什么呢？</p>
+<ul>
+<li>定义更新函数</li>
+</ul>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">update</span>(<span class="params">frame</span>)</span><br><span class="line">    line.set_ydata(np.sin(x+frame / <span class="number">10</span>))</span><br><span class="line">    <span class="keyword">return</span> line,</span><br></pre></td></tr></table></figure>
+
+<p>np.sin(x+frame &#x2F; 10)将正弦函数水平波动，产生波浪运动的效果</p>
+<ul>
+<li>创建和现实动画</li>
+</ul>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ani = FuncAnimation(fig,update,frames=<span class="number">100</span>,interval=<span class="number">50</span>,blit=<span class="literal">True</span>)</span><br><span class="line">plt.show()</span><br></pre></td></tr></table></figure>
+
+<p>现在我们就已经将所有元素串联起来，形成了动画</p>
+<p>以下是涉及到的一些参数<br><code>update</code>:每帧要调用的函数，也就是更新函数<br><code>frames=100</code>:动画中的帧数<br><code>interval=50</code>:帧之间的延迟，单位为毫秒（50毫秒&#x3D;每秒 20帧）<br><code>blit = True</code>:仅重绘图标中发生变化的部分，从而优化性能</p>
+<ul>
+<li>结果<br><img src="/../img/blog_6/sin.gif" alt="alt text"></li>
+</ul>
+<p><strong>line后面加了逗号解释</strong></p>
+<p>我们来对比一下加不加”逗号”输出的参数有什么不同</p>
+<ul>
+<li>不加逗号</li>
+</ul>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</span><br><span class="line"></span><br><span class="line">x = np.linspace(<span class="number">0</span>, <span class="number">2</span>*np.pi, <span class="number">100</span>)</span><br><span class="line">y = np.sin(x)</span><br><span class="line"></span><br><span class="line">fig, ax = plt.subplots()</span><br><span class="line">line = ax.plot(x, y)   <span class="comment"># 没有逗号！</span></span><br><span class="line"><span class="built_in">print</span>(line)</span><br></pre></td></tr></table></figure>
+<p>输出:<code>list Line2D(_line0) [&lt;matplotlib.lines.Line2D object at 0x000001E41FAE3610&gt;]</code></p>
+<p>使用type(line)可以看到输出类型为  <strong>list</strong></p>
+<ul>
+<li>加上逗号</li>
+</ul>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</span><br><span class="line"></span><br><span class="line">x = np.linspace(<span class="number">0</span>, <span class="number">2</span>*np.pi, <span class="number">100</span>)</span><br><span class="line">y = np.sin(x)</span><br><span class="line"></span><br><span class="line">fig, ax = plt.subplots()</span><br><span class="line">line, = ax.plot(x, y)   <span class="comment"># 注意这里的逗号！</span></span><br><span class="line"><span class="built_in">print</span>(line)</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>输出：<code>Line2D(_line0) </code></p>
+<p>使用type(line)输出类型为<code>matplotlib.lines.Line2D</code></p>
+<p>我们这里来简单说一下这个<strong>Line2D</strong>是什么东西，Line2D 是 Matplotlib 用来表示一条线（line） 的对象。</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>xdata</code>, <code>ydata</code></td>
+<td>线条的坐标数据</td>
+</tr>
+<tr>
+<td><code>color</code>, <code>linewidth</code>, <code>linestyle</code></td>
+<td>线条的样式</td>
+</tr>
+<tr>
+<td><code>marker</code>, <code>markersize</code></td>
+<td>点的形状和大小</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>图例标签</td>
+</tr>
+<tr>
+<td>…</td>
+<td>（还有很多属性）</td>
+</tr>
+</tbody></table>
+<p>更多实现案例见<a target="_blank" rel="noopener" href="https://towardsdatascience.com/make-your-data-move-creating-animations-in-python-for-science-and-machine-learning/">链接</a></p>
+<p>下面是一个末端加了标记的正弦余弦动画，可以更好的看出动画表现。<br><img src="/../img/blog_6/sin_marker.gif" alt="alt text"></p>
+<h4 id="使天下雨"><a href="#使天下雨" class="headerlink" title="使天下雨"></a>使天下雨</h4><p>创建一个空白图形</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">fig = plt.figure(figsize=(<span class="number">6</span>,<span class="number">6</span>), facecolor=<span class="string">&#x27;white&#x27;</span>, dpi=<span class="number">300</span>)</span><br><span class="line"></span><br><span class="line">ax = fig.add_axes([<span class="number">0</span>,<span class="number">0</span>,<span class="number">1</span>,<span class="number">1</span>], frameon=<span class="literal">False</span>, aspect=<span class="number">1</span>)</span><br><span class="line">ax.set_xlim(<span class="number">0</span>,<span class="number">1</span>), ax.set_xticks([])</span><br><span class="line">ax.set_ylim(<span class="number">0</span>,<span class="number">1</span>), ax.set_yticks([])</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>然后我们创建一个空的散点图，但我们注意设置线宽 (0.5) 和面颜色 (“None”)，这将应用于任何新数据。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">scatter = ax.scatter([], [], s=[], lw=<span class="number">0.5</span>,</span><br><span class="line">edgecolors=[], facecolors=<span class="string">&quot;None&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+
+<p>接下来，我们需要创建几个环。为此，我们可以使用通常用于可视化点云的散点图对象，但我们也可以通过指定我们没有面颜色来使用它来绘制环。我们还必须注意每个环的初始大小和颜色，以便我们拥有介于最小和最大大小之间的所有大小。此外，我们需要确保最大的环几乎是透明的。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">n = <span class="number">50</span></span><br><span class="line">R = np.zeros(n, dtype=[ (<span class="string">&quot;position&quot;</span>, <span class="built_in">float</span>, (<span class="number">2</span>,)),</span><br><span class="line">(<span class="string">&quot;size&quot;</span>, <span class="built_in">float</span>, (<span class="number">1</span>,)),</span><br><span class="line">(<span class="string">&quot;color&quot;</span>, <span class="built_in">float</span>, (<span class="number">4</span>,)) ])</span><br><span class="line">R[<span class="string">&quot;position&quot;</span>] = np.random.uniform(<span class="number">0</span>, <span class="number">1</span>, (n,<span class="number">2</span>)) <span class="comment">#随机位置</span></span><br><span class="line">R[<span class="string">&quot;size&quot;</span>] = np.linspace(<span class="number">0</span>, <span class="number">1</span>, n).reshape(n,<span class="number">1</span>) <span class="comment"># 大小从0到1线性分布</span></span><br><span class="line">R[<span class="string">&quot;color&quot;</span>][:,<span class="number">3</span>] = np.linspace(<span class="number">0</span>, <span class="number">1</span>, n) <span class="comment"># 透明度从0到1线性分布</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+
+<p>现在，我们需要编写动画的更新函数。我们知道，在每个时间步，每个环都应该增大并变得更加透明，而最大的环应该完全透明，因此被移除。当然，我们实际上不会移除最大的环，而是重用它，在一个新的随机位置设置一个新的环，具有标称大小和颜色。因此，我们保持环的数量不变。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">rain_update</span>(<span class="params">frame</span>):</span><br><span class="line">    <span class="keyword">global</span> R, scatter</span><br><span class="line">    <span class="comment"># Transparency of each ring is increased</span></span><br><span class="line">    R[<span class="string">&quot;color&quot;</span>][:,<span class="number">3</span>] = np.maximum(<span class="number">0</span>, R[<span class="string">&quot;color&quot;</span>][:,<span class="number">3</span>] - <span class="number">1</span>/<span class="built_in">len</span>(R))</span><br><span class="line">    <span class="comment"># Size of each rings is increased</span></span><br><span class="line">    R[<span class="string">&quot;size&quot;</span>] += <span class="number">1</span>/<span class="built_in">len</span>(R)</span><br><span class="line">    <span class="comment"># Reset last ring</span></span><br><span class="line">    i = frame % <span class="built_in">len</span>(R)</span><br><span class="line">    R[<span class="string">&quot;position&quot;</span>][i] = np.random.uniform(<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>)</span><br><span class="line">    R[<span class="string">&quot;size&quot;</span>][i] = <span class="number">0</span></span><br><span class="line">    R[<span class="string">&quot;color&quot;</span>][i,<span class="number">3</span>] = <span class="number">1</span></span><br><span class="line"></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>相应地更新散点对象</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">scatter.set_edgecolors(R[<span class="string">&quot;color&quot;</span>])</span><br><span class="line">scatter.set_sizes(<span class="number">1000</span>*R[<span class="string">&quot;size&quot;</span>].ravel())</span><br><span class="line">scatter.set_offsets(R[<span class="string">&quot;position&quot;</span>])</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>最后一步是告诉 matplotlib 使用此函数作为动画的更新函数并显示结果</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">animation = animation.FuncAnimation(fig, rain_update,interval=<span class="number">10</span>, frames=<span class="number">200</span>)</span><br><span class="line">plt.show()</span><br></pre></td></tr></table></figure>
+
+<p>显示效果如下图所示<br><img src="/../img/blog_6/Make%20it%20rain.gif" alt="alt text"></p>
+<p>现在将使用雨滴动画来可视化过去 30 天内地球上的地震。美国地质调查局地震灾害项目是国家地震灾害减缓计划 (NEHRP) 的一部分，并在其网站上提供若干数据。这些数据根据地震震级进行排序，范围从仅重大地震到所有地震，包括大型或小型地震。您会惊讶于地球上每小时发生的小型地震的数量。由于这将代表过多的数据，我们将坚持震级 &gt; 4.5 的地震。在撰写本文时，这已经代表了过去 30 天内超过 300 次地震。</p>
+<p>展示效果如下,这里不做详细说明</p>
+<p><img src="/../img/blog_6/Earthquakes%20still.gif" alt="alt text"></p>
+<ul>
+<li>流体模拟</li>
+</ul>
+<p><img src="/../img/blog_6/fluid.gif" alt="alt text"></p>
+<h3 id="ArtistAnimation类"><a href="#ArtistAnimation类" class="headerlink" title="ArtistAnimation类"></a>ArtistAnimation类</h3><p><code>ArtistAnimation</code>:ArtistAnimation是基于静态图像的方法来创建动画的。它要求用户提供一系列的静态图像，称为艺术家对象。这些图像可以是通过Matplotlib创建的任何类型的可视化对象，例如Figure、Axes、Line2D等。用户需要将这些静态图像存储在一个列表中，然后通过ArtistAnimation来显示这些图像的序列。ArtistAnimation会按照用户指定的时间间隔逐帧地显示这些图像，从而实现动画效果。这种方法适用于已经有一系列静态图像需要组合成动画的场景。</p>
+<p>ArtistAnimation构造函数的参数含义如下：</p>
+<ul>
+<li>fig：要绘制动画的Figure对象。</li>
+<li>artists：包含了一系列绘图对象的列表，这些绘图对象将被作为动画的帧。</li>
+<li>interval：每一帧之间的时间间隔，以毫秒为单位，默认为200。</li>
+<li>repeat：控制动画是否重复播放，默认为True。</li>
+<li>repeat_delay：重复动画之间的延迟时间（以毫秒为单位），默认为0。</li>
+<li>blit：指定是否使用blitting技术来进行绘制优化，默认为False。</li>
+</ul>
+<p>一个简单的示例：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">fig, ax = plt.subplots()</span><br><span class="line">rng = np.random.default_rng(<span class="number">19680801</span>)</span><br><span class="line">data = np.array([<span class="number">20</span>, <span class="number">20</span>, <span class="number">20</span>, <span class="number">20</span>])</span><br><span class="line">x = np.array([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>])</span><br><span class="line"></span><br><span class="line">artists = []</span><br><span class="line">colors = [<span class="string">&#x27;tab:blue&#x27;</span>, <span class="string">&#x27;tab:red&#x27;</span>, <span class="string">&#x27;tab:green&#x27;</span>, <span class="string">&#x27;tab:purple&#x27;</span>]</span><br><span class="line"><span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">20</span>):</span><br><span class="line">    data += rng.integers(low=<span class="number">0</span>, high=<span class="number">10</span>, size=data.shape)</span><br><span class="line">    container = ax.barh(x, data, color=colors)</span><br><span class="line">    artists.append(container)</span><br><span class="line"></span><br><span class="line">ani = animation.ArtistAnimation(fig=fig, artists=artists, interval=<span class="number">400</span>)</span><br><span class="line">plt.show()</span><br></pre></td></tr></table></figure>
+
+<p><img src="/../img/blog_6/barh.gif" alt="alt text"></p>
+<p>因为这个函数用到的比较少，其他深入的案例的就不行展示</p>
+<h2 id="动画的保存"><a href="#动画的保存" class="headerlink" title="动画的保存"></a>动画的保存</h2><p>Matplotlib通过plot方法创建和显示动画。为了保存动画为动图或视频，Animation类提供了save函数。save函数的常见参数如下：</p>
+<ul>
+<li><code>filename</code>：保存文件的路径和名称。</li>
+<li><code>writer</code>：指定要使用的写入器（Writer）。如果未指定，则默认使用frmpeg写入器。</li>
+<li><code>fps</code>：设置帧速率（每秒显示多少帧），默认值为None，表示使用Animation对象中的interval属性作为帧速率。</li>
+<li><code>dpi</code>：设置输出图像的分辨率，默认值为None，表示使用系统默认值。</li>
+<li><code>codec</code>：指定视频编码器，仅当writer为frmpeg_writer时有效。</li>
+<li><code>bitrate</code>：设置比特率，仅当writer为frmpeg_writer时有效。</li>
+<li><code>extra_args</code>：用于传递给写入器的额外参数。</li>
+<li><code>metadata</code>：包含文件元数据的字典。</li>
+<li><code>extra_anim</code>：与主要动画同时播放的其他动画。</li>
+<li><code>savefig_kwargs</code>：传递给savefig()的关键字参数。</li>
+<li><code>progress_callback</code>：用于在保存过程中更新进度的回调函数。</li>
+</ul>
+<p>writer写入器可以指定使用各种多媒体写入程序（例如：Pillow、frmpeg、imagemagik）保存到本地，如下所示：</p>
+<table>
+<thead>
+<tr>
+<th>Writer</th>
+<th>Supported Formats</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>~matplotlib.animation.PillowWriter</td>
+<td>.gif, .apng, .webp</td>
+</tr>
+<tr>
+<td>~matplotlib.animation.HTMLWriter</td>
+<td>.htm, .html, .png</td>
+</tr>
+<tr>
+<td>~matplotlib.animation.FFMpegWriter</td>
+<td>All formats supported by ffmpeg: ffmpeg -formats</td>
+</tr>
+<tr>
+<td>~matplotlib.animation.ImageMagickWriter</td>
+<td>All formats supported by imagemagick: magick -list format</td>
+</tr>
+</tbody></table>
+<p>下面举一些例子来说明写入器怎么保存动画<br><strong>Pillow writers：</strong></p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ani.save(filename=<span class="string">&quot;/tmp/pillow_example.gif&quot;</span>, writer=<span class="string">&quot;pillow&quot;</span>)</span><br><span class="line">ani.save(filename=<span class="string">&quot;/tmp/pillow_example.apng&quot;</span>, writer=<span class="string">&quot;pillow&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p><strong>HTML writers:</strong></p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ani.save(filename=<span class="string">&quot;/tmp/html_example.html&quot;</span>, writer=<span class="string">&quot;html&quot;</span>)</span><br><span class="line">ani.save(filename=<span class="string">&quot;/tmp/html_example.htm&quot;</span>, writer=<span class="string">&quot;html&quot;</span>)</span><br><span class="line">ani.save(filename=<span class="string">&quot;/tmp/html_example.png&quot;</span>, writer=<span class="string">&quot;html&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p><strong>FFMpegWriter:</strong><br>需要安装ffmpeg</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ani.save(filename=<span class="string">&quot;/tmp/ffmpeg_example.mkv&quot;</span>, writer=<span class="string">&quot;ffmpeg&quot;</span>)</span><br><span class="line">ani.save(filename=<span class="string">&quot;/tmp/ffmpeg_example.mp4&quot;</span>, writer=<span class="string">&quot;ffmpeg&quot;</span>)</span><br><span class="line">ani.save(filename=<span class="string">&quot;/tmp/ffmpeg_example.mjpeg&quot;</span>, writer=<span class="string">&quot;ffmpeg&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+
+<p><strong>Imagemagick writers:</strong><br>需要安装imagemagick</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">ani.save(filename=<span class="string">&quot;/tmp/imagemagick_example.gif&quot;</span>, writer=<span class="string">&quot;imagemagick&quot;</span>)</span><br><span class="line">ani.save(filename=<span class="string">&quot;/tmp/imagemagick_example.webp&quot;</span>, writer=<span class="string">&quot;imagemagick&quot;</span>)</span><br><span class="line">ani.save(filename=<span class="string">&quot;apng:/tmp/imagemagick_example.apng&quot;</span>,</span><br><span class="line">         writer=<span class="string">&quot;imagemagick&quot;</span>, extra_args=[<span class="string">&quot;-quality&quot;</span>, <span class="string">&quot;100&quot;</span>])</span><br></pre></td></tr></table></figure>
+
+
+<h2 id="Manim"><a href="#Manim" class="headerlink" title="Manim"></a>Manim</h2><p>我们网上看到的很多教学视频的动画都是使用他来做的，比较著名的有3blue1brown，这里放一个<a target="_blank" rel="noopener" href="https://www.manim.community/">链接</a></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://serendipitycode.github.io">wbj</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://serendipitycode.github.io/2025/11/11/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-6/">https://serendipitycode.github.io/2025/11/11/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-6/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://serendipitycode.github.io" target="_blank">贝叶斯实验室</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%A7%91%E7%A0%94/">科研</a><a class="post-meta__tags" href="/tags/%E7%BB%98%E5%9B%BE/">绘图</a><a class="post-meta__tags" href="/tags/%E6%8A%80%E6%9C%AF/">技术</a></div><div class="post-share"><div class="social-share" data-image="/img/blog/cover.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2025/11/04/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-5/" title="科研绘图_5"><img class="cover" src="/img/blog/cover.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">科研绘图_5</div></div><div class="info-2"><div class="info-item-1">一些实用小技巧matplotlib字体配置衬线和非衬线字体 衬线字体常用于正式文档和出版物，无衬线字体更加简洁现代，通常在屏幕上的可读性更好，也更适合用于演示文稿。对于中文来说，大体上对应于serif&#x2F;sans-serif的字体是宋体系列&#x2F;黑体系列，宋体常用于书籍等长篇文章；黑体笔画粗细基本一致，较为醒目，常用于标题、导语、和标志中，幻灯片里一般采用黑体。 举个栗子：2015年Google就是用了无衬线体代替了衬线体的Logo  更多详细字体内容参考 字体族matplotlib的字体配置有两个层级，首先是字体族(font.family)的配置，在matplotlib中，预置了五种基本的字体族，分别是：  serif - 衬线字体 sans-serif - 无衬线字体 monospace - 等宽字体 cursive - 手写体风格的字体 fantasy - 装饰性或艺术性的字体  在代码中在，我们可以手动指定想要选择的字体 1234567891011import matplotlib.pyplot as plt# 更新rcParams来设定字体plt.rcPa...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2025/10/14/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-2/" title="科研绘图_2"><img class="cover" src="/img/blog/cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-10-14</div><div class="info-item-2">科研绘图_2</div></div><div class="info-2"><div class="info-item-1">Matplotlib🎨核心图形元素 画布 (Figure) - 顶层容器，承载所有图形元素 坐标图形 (Axes) - 绘图核心区域，包含大部分图层属性 轴 (Axis) - 坐标轴线，控制数据展示范围 艺术对象 (Artist) - 所有图形元素的基类  按照元素体系分类🔧 基础类元素 (Primitive) 点 (point) 线 (line)  文本 (text) 网格 (grid) 标题 (title) 图例 (legend)  📦 容器类元素 (Container) 图形 (Figure) - 基础图形容器 坐标图形 (Axes) - 绘图核心容器 轴 (Axis) - 坐标轴容器 刻度 (Tick) - 刻度容器  详细元素说明 画布 (Figure)   功能: 顶层图形容器 可配置参数: 画布大小 (figsize) 分辨率 (dpi) 背景颜色   特性: 可划分为多个子图区域   坐标图形 (Axes)   别名: 子图 核心功能: 数据展示区域 组成元素: 轴脊 (spine) 图名 (title) 刻度 (tick) 轴标签 (axis label)...</div></div></div></a><a class="pagination-related" href="/2025/10/28/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-4/" title="科研绘图_4"><img class="cover" src="/img/blog/cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-10-28</div><div class="info-item-2">科研绘图_4</div></div><div class="info-2"><div class="info-item-1">一个问题对于下面这种图形保存方式，是否可以正确保存图形 123456789X = np.linspace(0, 10*np.pi, 1000)Y = np.sin(X)fig, ax = plt.subplots()ax.plot(X, Y)plt.show()plt.savefig(&#x27;figure.png&#x27;)  对于下面这种图形保存方式，是否可以正常保存 12345678X = np.linspace(0, 10*np.pi, 1000)Y = np.sin(X)fig, ax = plt.subplots()ax.plot(X, Y)plt.show()fig.savefig(&#x27;plot.png&#x27;)   尝试之后，可以感觉出来plt和fig这两种方式不同，我们应该知道良好的代码规范，在图片显示之前就对图片进行保存 一些画图过程中的常见参数在之前的学习中在实现绘图时,有一些函数和参数是没有特别说明的我们来大概说一下这些参数或者的作用  dpi &#x3D; 300  在创建画布fig, ax = plt.subplots(figsize=...</div></div></div></a><a class="pagination-related" href="/2025/11/04/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-5/" title="科研绘图_5"><img class="cover" src="/img/blog/cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-11-04</div><div class="info-item-2">科研绘图_5</div></div><div class="info-2"><div class="info-item-1">一些实用小技巧matplotlib字体配置衬线和非衬线字体 衬线字体常用于正式文档和出版物，无衬线字体更加简洁现代，通常在屏幕上的可读性更好，也更适合用于演示文稿。对于中文来说，大体上对应于serif&#x2F;sans-serif的字体是宋体系列&#x2F;黑体系列，宋体常用于书籍等长篇文章；黑体笔画粗细基本一致，较为醒目，常用于标题、导语、和标志中，幻灯片里一般采用黑体。 举个栗子：2015年Google就是用了无衬线体代替了衬线体的Logo  更多详细字体内容参考 字体族matplotlib的字体配置有两个层级，首先是字体族(font.family)的配置，在matplotlib中，预置了五种基本的字体族，分别是：  serif - 衬线字体 sans-serif - 无衬线字体 monospace - 等宽字体 cursive - 手写体风格的字体 fantasy - 装饰性或艺术性的字体  在代码中在，我们可以手动指定想要选择的字体 1234567891011import matplotlib.pyplot as plt# 更新rcParams来设定字体plt.rcPa...</div></div></div></a><a class="pagination-related" href="/2025/10/05/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-1/" title="科研绘图_1"><img class="cover" src="/img/blog/cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-10-05</div><div class="info-item-2">科研绘图_1</div></div><div class="info-2"><div class="info-item-1">1.VScode环境搭建 安装必要插件 python(建议使用anaconda来搭建环境)，jupyter   实用性配置 代码ctrl缩放      相对路径设置-搜索file dir   2.虚拟环境创建 以anaconda为例  创建环境代码 123456789101112# 创建conda虚拟环境conda create --name science_plots python=3.9# 激活虚拟环境conda activate science_plots# 安装依赖conda install -c conda-forge proplot -yconda install matplotlib==3.4.3 -yconda install seaborn==0.11.2 -ypip install SciencePlotspip install openpyxl  载入库问题  scienceplots  在库的导入环节，加入import scienceplots  latex环境支持  如果没有安装miktex,使用命令plt.style.use([&#39;science...</div></div></div></a><a class="pagination-related" href="/2025/10/21/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-3/" title="科研绘图_3"><img class="cover" src="/img/blog/cover.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-10-21</div><div class="info-item-2">科研绘图_3</div></div><div class="info-2"><div class="info-item-1">坐标图形布局画图的四个步骤初始化–数据准备–绘制图形–观察保存 这个图形是否能正常显示 12345678import numpy as npimport matplotlib.pyplot as pltX = np.arange(10)Y = np.random.uniform(1, 10, 10)ax.bar(X, Y)     通过上面的例子可以看出，figure(图形)和坐标图形(axes)的存在是必须的，这是显示绘图的基础元素。那么这二者的关系的是什么。首先figure是最顶层的容器，可以理解为一个总的空白的布，做一个比喻就是你做ppt时候的页面，然后再在上面添加元素，Axes也就是在figure上创建的坐标系（子图），其实这个才是我们直观理解的图，可以说是次顶级容器。我们之后所有的图操作都是在Axes上建立的。 二者之间的关系： 一个Figure可以包含一个或多个Axes对象，而一个Axes对象一定属于且仅属于一个Figure。（就是一个图形只会属于那一页PPT）  注意区分Axes不是Axis(轴)，Axes包含了Axis  简单说一下Figure的作用，他最大的作用...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">wbj</div><div class="author-info-description">在先验与后验的循环中，探索认知的贝叶斯更新</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">10</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">5</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/serendipitycode"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/serendipitycode" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%AE%A9%E4%BD%A0%E7%9A%84%E6%95%B0%E6%8D%AE%E5%8A%A8%E8%B5%B7%E6%9D%A5%EF%BC%9A%E7%94%A8Python%E5%88%9B%E5%BB%BA%E5%8A%A8%E7%94%BB"><span class="toc-number">1.</span> <span class="toc-text">让你的数据动起来：用Python创建动画</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Animations-using-Matplotlib"><span class="toc-number">1.1.</span> <span class="toc-text">Animations using Matplotlib</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Matplotlib-Animation-%E5%8C%85%E4%B8%AD%E7%9A%84-FuncAnimation-%E7%B1%BB"><span class="toc-number">1.1.1.</span> <span class="toc-text">Matplotlib Animation 包中的 FuncAnimation 类</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BD%BF%E5%A4%A9%E4%B8%8B%E9%9B%A8"><span class="toc-number">1.1.1.1.</span> <span class="toc-text">使天下雨</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#ArtistAnimation%E7%B1%BB"><span class="toc-number">1.1.2.</span> <span class="toc-text">ArtistAnimation类</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%A8%E7%94%BB%E7%9A%84%E4%BF%9D%E5%AD%98"><span class="toc-number">1.2.</span> <span class="toc-text">动画的保存</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Manim"><span class="toc-number">1.3.</span> <span class="toc-text">Manim</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2025/11/11/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-6/" title="科研绘图_5"><img src="/img/blog/cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="科研绘图_5"/></a><div class="content"><a class="title" href="/2025/11/11/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-6/" title="科研绘图_5">科研绘图_5</a><time datetime="2025-11-11T04:00:00.000Z" title="发表于 2025-11-11 12:00:00">2025-11-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/11/04/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-5/" title="科研绘图_5"><img src="/img/blog/cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="科研绘图_5"/></a><div class="content"><a class="title" href="/2025/11/04/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-5/" title="科研绘图_5">科研绘图_5</a><time datetime="2025-11-04T04:00:00.000Z" title="发表于 2025-11-04 12:00:00">2025-11-04</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/10/28/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-4/" title="科研绘图_4"><img src="/img/blog/cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="科研绘图_4"/></a><div class="content"><a class="title" href="/2025/10/28/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-4/" title="科研绘图_4">科研绘图_4</a><time datetime="2025-10-28T04:00:00.000Z" title="发表于 2025-10-28 12:00:00">2025-10-28</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/10/21/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-3/" title="科研绘图_3"><img src="/img/blog/cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="科研绘图_3"/></a><div class="content"><a class="title" href="/2025/10/21/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-3/" title="科研绘图_3">科研绘图_3</a><time datetime="2025-10-21T04:00:00.000Z" title="发表于 2025-10-21 12:00:00">2025-10-21</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/10/14/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-2/" title="科研绘图_2"><img src="/img/blog/cover.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="科研绘图_2"/></a><div class="content"><a class="title" href="/2025/10/14/%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE-2/" title="科研绘图_2">科研绘图_2</a><time datetime="2025-10-14T04:00:00.000Z" title="发表于 2025-10-14 12:00:00">2025-10-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 By wbj</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.0.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.1</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.1"></script><script src="/js/main.js?v=5.5.1"></script><div class="js-pjax"><script>(() => {
+  const loadMathjax = () => {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: [
+            // Four font extension packages (optional)
+            //- '[tex]/bbm',
+            //- '[tex]/bboldx',
+            //- '[tex]/dsfont',
+            '[tex]/mhchem'
+          ],
+          paths: {
+            'mathjax-newcm': '[mathjax]/../@mathjax/mathjax-newcm-font',
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            //- 'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension',
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': '[mathjax]/../@mathjax/mathjax-mhchem-font-extension'
+          }
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+          packages: {
+            '[+]': [
+              'mhchem'
+            ]
+          }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
+            }
+          },
+          renderActions: {
+            findScript: [10, doc => {
+              for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+                const display = !!node.type.match(/; *mode=display/)
+                const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+                const text = document.createTextNode('')
+                node.parentNode.replaceChild(text, node)
+                math.start = {node: text, delim: '', n: 0}
+                math.end = {node: text, delim: '', n: 0}
+                doc.math.push(math)
+              }
+            }, '']
+          }
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.startup.document.state(0)
+      MathJax.texReset()
+      MathJax.typesetPromise()
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax ? loadMathjax() : window.addEventListener('load', loadMathjax)
+})()</script><script>(() => {
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const mermaidThemeConfig = `%%{init:{ 'theme':'${theme}'}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (false) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-nest.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
